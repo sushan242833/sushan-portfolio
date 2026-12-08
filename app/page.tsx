@@ -47,6 +47,7 @@ export default function Home() {
             <div className="actions">
               <a className="btn fill magnetic" href="#projects">See my work</a>
               <a className="btn out magnetic" href="#contact">Let&apos;s talk</a>
+              <a className="btn out magnetic" href={profile.cv} download>Download CV</a>
             </div>
           </div>
           <div className="floaters" aria-hidden="true">
@@ -151,6 +152,7 @@ export default function Home() {
               <CopyButton text={profile.email} />
               <a className="btn out magnetic" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a className="btn out magnetic" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a className="btn out magnetic" href={profile.cv} download>Download CV</a>
             </div>
             <div className="meta2"><a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a> · {profile.location}</div>
           </div>

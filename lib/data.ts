@@ -5,6 +5,7 @@ export const profile = {
   location: "Kathmandu, Nepal",
   linkedin: "https://www.linkedin.com/in/sushanpoudel",
   github: "https://github.com/sushan242833",
+  cv: "/Sushan_Poudel_Full_Stack_Developer_CV.pdf",
   roles: [
     "Full Stack Developer",
     "React and Next.js Builder",
@@ -40,7 +41,7 @@ export type Project = {
   summary: string;
   points: string[];
   tags: string[];
-  /** Optional screenshot, e.g. "/projects/ca-roshan.png" in public/. The skeleton shows when it is missing. */
+  /** Optional screenshot, e.g. "/ca-roshan.jpg" in public/. The skeleton shows when it is missing. */
   image?: string;
 };
 
@@ -59,7 +60,7 @@ export const projects: Project[] = [
       "Vercel frontend, Render backend, PostgreSQL on Neon.",
     ],
     tags: ["Next.js", "TypeScript", "TanStack Query", "PostgreSQL", "Resend", "Cloudinary"],
-    image: "/projects/ca-roshan.jpg",
+    image: "/ca-roshan.jpg",
   },
   {
     title: "Global Diary",
@@ -73,7 +74,7 @@ export const projects: Project[] = [
       "Admin business page to review and manage business listings across the platform.",
     ],
     tags: ["Next.js", "React", "Forms", "Admin tools"],
-    image: "/projects/global-diary.jpg",
+    image: "/global-diary.jpg",
   },
 ];
 

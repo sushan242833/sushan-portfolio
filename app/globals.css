@@ -43,7 +43,7 @@ main, header, footer { position: relative; z-index: 2; }
 .nav a:focus-visible { outline-offset: -3px; }
 
 /* hero */
-.hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 0 60px; }
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 100px; }
 .hero .wrap { width: 100%; }
 .tag-line { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: rgba(255,255,255,.04); }
 .pulse { width: 9px; height: 9px; border-radius: 50%; background: #3ddc84; position: relative; }
@@ -156,18 +156,24 @@ h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 
 
 /* contact */
 .contact { text-align: center; }
-.contact h2 { font-size: clamp(2.6rem, 11vw, 8rem); margin: 10px 0 24px; }
+.contact h2 { font-size: clamp(1.75rem, 10vw, 8rem); margin: 10px 0 24px; }
 .contact h2 span { background: linear-gradient(120deg, var(--coral), var(--amber), var(--cyan), var(--coral)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: grad 6s linear infinite; }
 @keyframes grad { to { background-position: -300% 0; } }
-.mail { font-family: var(--font-mono); font-size: clamp(.95rem, 2.8vw, 1.4rem); }
+.mail { font-family: var(--font-mono); overflow-wrap: anywhere; font-size: clamp(.95rem, 2.8vw, 1.4rem); }
 .mail a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; text-decoration-color: rgba(255,255,255,.3); transition: color .2s, text-decoration-color .2s; }
 .mail a:hover { color: var(--amber); text-decoration-color: currentColor; }
 .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
 .meta2 { color: var(--muted); margin-top: 22px; font-family: var(--font-mono); font-size: 14px; }
 footer { padding: 30px 0 50px; text-align: center; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
   .floaters { display: none; }
+}
+@media (max-width: 860px) {
+  section { padding: 64px 0; }
+  .hero { padding-bottom: 60px; }
+  .scroll-hint { display: none; }
+  h2 { margin-bottom: 28px; }
   .card { grid-template-columns: minmax(0, 1fr); }
   .skills, .edu { grid-template-columns: minmax(0, 1fr); }
   .nav a { padding: 8px 10px; font-size: 14px; }
@@ -181,6 +187,22 @@ footer { padding: 30px 0 50px; text-align: center; color: var(--muted); font-siz
   .nav { top: 10px; gap: 0; padding: 4px; max-width: calc(100% - 16px); scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { padding: 8px 7px; font-size: 13px; }
+  .tag-line { font-size: 12px; padding: 6px 12px; }
+  .lead { font-size: 1.05rem; }
+  /* buttons share each row evenly instead of leaving a ragged edge */
+  .actions .btn, .links .btn { flex: 1 1 auto; text-align: center; padding: 13px 20px; }
+  .tl { padding-left: 28px; }
+  .exp li { padding: 12px 14px 12px 36px; }
+  .exp li::before { left: 12px; top: 22px; }
+  .shot { padding: 16px; min-height: 0; }
+  .info { padding: 22px 20px; }
+  .info h3 { font-size: 1.6rem; }
+  .sg, .ed { padding: 18px; }
+}
+/* touch screens: a tap leaves :hover stuck, so drop the hover movement */
+@media (hover: none) {
+  .pill:hover, .exp li:hover, .ed:hover { transform: none; }
+  .live:hover { letter-spacing: normal; }
 }
 @media (hover: none) { #glow { display: none; } }
 @media (prefers-reduced-motion: reduce) {
