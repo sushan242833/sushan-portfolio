@@ -6,25 +6,18 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sushanpoudel",
   github: "https://github.com/sushan242833",
   roles: [
-    "Frontend Developer",
+    "Full Stack Developer",
     "React and Next.js Builder",
     "Figma to Code Translator",
     "Problem Solver",
   ],
   summary:
-    "Frontend Developer with hands-on experience building and deploying responsive web applications using React and Next.js. I turn Figma designs into reusable components, integrate REST APIs, and manage state with TanStack Query and Zustand. BSc (Hons) Computing graduate with First Class Honours.",
+    "Full Stack Developer with hands-on experience building and deploying web applications end to end: responsive React and Next.js frontends, Node.js and Express REST APIs, and PostgreSQL databases. I turn Figma designs into reusable components and manage state with TanStack Query and Zustand. BSc (Hons) Computing graduate with First Class Honours.",
 };
 
 export const marquee = [
   "React", "Next.js", "TypeScript", "TanStack Query", "Zustand",
   "Node.js", "PostgreSQL", "Tailwind CSS", "Figma", "REST APIs",
-];
-
-export const stats = [
-  { value: 350000, suffix: "+", label: "registered users on the Global Diary platform I built features for" },
-  { value: 2, suffix: "", label: "live production websites" },
-  { text: "First Class", label: "Honours, BSc (Hons) Computing" },
-  { value: 4, suffix: " mo", label: "frontend internship, Oct 2025 to Jan 2026" },
 ];
 
 export const experience = {
@@ -66,6 +59,7 @@ export const projects: Project[] = [
       "Vercel frontend, Render backend, PostgreSQL on Neon.",
     ],
     tags: ["Next.js", "TypeScript", "TanStack Query", "PostgreSQL", "Resend", "Cloudinary"],
+    image: "/projects/ca-roshan.jpg",
   },
   {
     title: "Global Diary",
@@ -79,6 +73,7 @@ export const projects: Project[] = [
       "Admin business page to review and manage business listings across the platform.",
     ],
     tags: ["Next.js", "React", "Forms", "Admin tools"],
+    image: "/projects/global-diary.jpg",
   },
 ];
 

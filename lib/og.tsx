@@ -2,15 +2,28 @@ import { ImageResponse } from "next/og";
 import { profile, marquee } from "./data";
 
 export const ogSize = { width: 1200, height: 630 };
-export const ogAlt = `${profile.name.first} ${profile.name.last}, Frontend Developer`;
+export const ogAlt = `${profile.name.first} ${profile.name.last}, Full Stack Developer`;
 
-/** Loads Syne for the headline; falls back to the default font if Google Fonts is unreachable at build time. */
-async function loadSyne(text: string) {
+/** Loads a Google font subset for the given text; returns nothing (default font) if it is unreachable at build time. */
+async function loadFont(family: string, weight: 500 | 800, text: string) {
   try {
-    const css = await (await fetch(`https://fonts.googleapis.com/css2?family=Syne:wght@800&text=${encodeURIComponent(text)}`)).text();
-    const src = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
+    const css = await (
+      await fetch(
+        `https://fonts.googleapis.com/css2?family=${family}:wght@${weight}&text=${encodeURIComponent(text)}`,
+      )
+    ).text();
+    const src = css.match(
+      /src: url\((.+?)\) format\('(opentype|truetype)'\)/,
+    )?.[1];
     if (!src) return [];
-    return [{ name: "Syne", data: await (await fetch(src)).arrayBuffer(), weight: 800 as const, style: "normal" as const }];
+    return [
+      {
+        name: family,
+        data: await (await fetch(src)).arrayBuffer(),
+        weight,
+        style: "normal" as const,
+      },
+    ];
   } catch {
     return [];
   }
@@ -18,29 +31,42 @@ async function loadSyne(text: string) {
 
 export async function renderOgImage() {
   const { first, last } = profile.name;
-  const fonts = await loadSyne(first + last);
+  const pills = marquee.slice(0, 3);
+  const [syne, jost] = await Promise.all([
+    loadFont("Syne", 800, first + last),
+    loadFont("Jost", 500, profile.location + profile.roles[0] + pills.join("")),
+  ]);
+  const fonts = [...jost, ...syne];
   return new ImageResponse(
-    (
+    <div
+      tw="flex h-full w-full flex-col justify-center bg-[#0a0a14] px-[90px] text-[#f3f1ec]"
+      // Satori's Tailwind support has no custom font families or arbitrary gradients, so these two stay as style.
+      style={{
+        fontFamily: jost.length ? "Jost" : undefined,
+        backgroundImage:
+          "radial-gradient(circle at 12% 8%, rgba(255,90,60,.45), transparent 45%), radial-gradient(circle at 92% 100%, rgba(76,201,240,.35), transparent 45%)",
+      }}
+    >
+      <div tw="flex text-[30px] text-[#a3a3b8]">{profile.location}</div>
       <div
-        style={{
-          width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center",
-          padding: "0 90px", background: "#0a0a14", color: "#f3f1ec",
-          backgroundImage: "radial-gradient(circle at 12% 8%, rgba(255,90,60,.45), transparent 45%), radial-gradient(circle at 92% 100%, rgba(76,201,240,.35), transparent 45%)",
-        }}
+        tw="mb-[28px] mt-[24px] flex flex-col text-[150px] font-extrabold leading-[0.95] tracking-[-0.03em]"
+        style={{ fontFamily: syne.length ? "Syne" : undefined }}
       >
-        <div style={{ display: "flex", fontSize: 30, color: "#a3a3b8" }}>{profile.location}</div>
-        <div style={{ display: "flex", flexDirection: "column", fontFamily: fonts.length ? "Syne" : undefined, fontWeight: 800, fontSize: 150, lineHeight: 0.95, letterSpacing: "-0.03em", margin: "24px 0 28px" }}>
-          <span>{first}</span>
-          <span style={{ color: "#ff5a3c" }}>{last}</span>
-        </div>
-        <div style={{ display: "flex", fontSize: 40, color: "#4cc9f0" }}>{profile.roles[0]}</div>
-        <div style={{ display: "flex", gap: 14, marginTop: 36 }}>
-          {marquee.slice(0, 3).map((t) => (
-            <div key={t} style={{ display: "flex", fontSize: 26, padding: "8px 22px", borderRadius: 999, border: "1px solid rgba(255,255,255,.2)", color: "#ffb703" }}>{t}</div>
-          ))}
-        </div>
+        <span>{first}</span>
+        <span tw="text-[#ff5a3c]">{last}</span>
       </div>
-    ),
-    { ...ogSize, fonts }
+      <div tw="flex text-[40px] text-[#4cc9f0]">{profile.roles[0]}</div>
+      <div tw="mt-[36px] flex">
+        {pills.map((t) => (
+          <div
+            key={t}
+            tw="mr-[14px] flex rounded-full border border-white/20 px-[22px] py-[8px] text-[26px] text-[#ffb703]"
+          >
+            {t}
+          </div>
+        ))}
+      </div>
+    </div>,
+    { ...ogSize, fonts },
   );
 }

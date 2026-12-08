@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-/** Page-wide effects: background canvas, cursor glow, reveals, counters, tilt, magnetic buttons, scroll progress. */
+/** Page-wide effects: background canvas, cursor glow, reveals, tilt, magnetic buttons, scroll progress. */
 export default function Effects() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,30 +19,6 @@ export default function Effects() {
     );
     rv.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + "ms"; io.observe(el); });
     cleanups.push(() => io.disconnect());
-
-    // counters
-    const fmt = (n: number) => n.toLocaleString("en-US");
-    const counters = Array.from(document.querySelectorAll<HTMLElement>("[data-count]"));
-    let raf = 0;
-    const cio = new IntersectionObserver(
-      (es) =>
-        es.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const el = e.target as HTMLElement;
-          const end = Number(el.dataset.count), suf = el.dataset.suffix || "", t0 = performance.now();
-          cio.unobserve(el);
-          const step = (t: number) => {
-            const p = Math.min((t - t0) / 1600, 1);
-            el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - p, 3)))) + suf;
-            if (p < 1) raf = requestAnimationFrame(step);
-          };
-          raf = requestAnimationFrame(step);
-        }),
-      { threshold: 0.6 }
-    );
-    // Server HTML holds the final values; only reset to zero once JS is running and motion is allowed.
-    if (!reduce) counters.forEach((el) => { el.textContent = "0" + (el.dataset.suffix || ""); cio.observe(el); });
-    cleanups.push(() => { cio.disconnect(); cancelAnimationFrame(raf); });
 
     // scroll progress, timeline fill, active nav
     const prog = document.getElementById("progress");

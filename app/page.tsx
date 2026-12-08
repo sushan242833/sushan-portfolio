@@ -3,7 +3,7 @@ import Image from "next/image";
 import Effects from "@/components/Effects";
 import Typed from "@/components/Typed";
 import CopyButton from "@/components/CopyButton";
-import { profile, marquee, stats, experience, projects, skills, education } from "@/lib/data";
+import { profile, marquee, experience, projects, skills, education } from "@/lib/data";
 
 const navItems = [
   ["#home", "Home"], ["#work", "Work"], ["#projects", "Projects"],
@@ -37,7 +37,7 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <section id="home" className="hero">
           <div className="wrap">
-            <span className="tag-line"><span className="pulse" /> Open to frontend roles · {profile.location}</span>
+            <span className="tag-line"><span className="pulse" /> Open to full stack roles · {profile.location}</span>
             <h1 className="name" aria-label={`${profile.name.first} ${profile.name.last}`}>
               <span className="line l1" aria-hidden="true"><Letters text={profile.name.first} /></span>
               <span className="line l2" aria-hidden="true"><Letters text={profile.name.last} offset={6} /></span>
@@ -63,23 +63,6 @@ export default function Home() {
             <div className="track">{track.map((w, i) => <span key={i}>{w}</span>)}</div>
           </div>
         </div>
-
-        <section>
-          <div className="wrap">
-            <div className="stats">
-              {stats.map((s, i) => (
-                <div className="stat rv" key={i}>
-                  {"text" in s ? (
-                    <b>{s.text}</b>
-                  ) : (
-                    <b data-count={s.value} data-suffix={s.suffix}>{s.value!.toLocaleString("en-US")}{s.suffix}</b>
-                  )}
-                  <span>{s.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <section id="work">
           <div className="wrap">
@@ -163,13 +146,13 @@ export default function Home() {
           <div className="wrap">
             <div className="eyebrow rv">05 / Contact</div>
             <h2 className="rv">Let&apos;s build <span>something.</span></h2>
-            <div className="mail">{profile.email}</div>
+            <div className="mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></div>
             <div className="links">
               <CopyButton text={profile.email} />
               <a className="btn out magnetic" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a className="btn out magnetic" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
-            <div className="meta2">{profile.phone} · {profile.location}</div>
+            <div className="meta2"><a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a> · {profile.location}</div>
           </div>
         </section>
       </main>
